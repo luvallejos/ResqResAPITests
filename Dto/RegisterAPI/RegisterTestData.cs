@@ -1,0 +1,18 @@
+﻿using System.Net;
+
+namespace ResqResAPITests.Dto.RegisterAPI
+{
+    public class RegisterTestData
+    {
+        public string Description { get; set; }
+        public RegisterRequest Request { get; set; }
+        public ExpectedResult Expected { get; set; }
+    }
+
+    public class ExpectedResult
+    {
+        public HttpStatusCode StatusCode { get; set; }
+        public RegisterResponse Response { get; set; }
+
+    }
+}

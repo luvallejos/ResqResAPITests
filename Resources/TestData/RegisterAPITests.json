@@ -1,0 +1,162 @@
+﻿{
+  "Register_Valid_User": {
+    "Description": "Valid user registration with correct email and password",
+    "Request": {
+      "email": "eve.holt@reqres.in",
+      "password": "Password123456$"
+    },
+    "Expected": {
+      "StatusCode": 200,
+      "Response": {
+        "id": "not_null",
+        "token": "not_null",
+        "error": "not_exist",
+        "message": "not_exist"
+      }
+    }
+  },
+  "Register_Missing_Email": {
+    "description": "Registration fails when email is missing",
+    "request": {
+      "email": "",
+      "password": "Password123456$"
+    },
+    "Expected": {
+      "StatusCode": 400,
+      "Response": {
+        "id": "not_exist",
+        "token": "not_exist",
+        "error": "Missing email or username",
+        "message": "not_exist"
+      }
+    }
+  },
+  "Register_Missing_Password": {
+    "description": "Registration fails when password is missing",
+    "request": {
+      "email": "eve.holt@reqres.in",
+      "password": ""
+    },
+    "Expected": {
+      "StatusCode": 400,
+      "Response": {
+        "id": "not_exist",
+        "token": "not_exist",
+        "error": "Missing password",
+        "message": "not_exist"
+      }
+    }
+  },
+  "Register_Invalid_Email_Format": {
+    "description": "Registration fails when the email format is invalid",
+    "request": {
+      "email": "user$",
+      "password": "Password123456$"
+    },
+    "Expected": {
+      "StatusCode": 400,
+      "Response": {
+        "id": "not_exist",
+        "token": "not_exist",
+        "error": "Invalid email format",
+        "message": "not_exist"
+      }
+    }
+  },
+  "Register_Invalid_Password_Too_Short": {
+    "description": "Registration fails when password has less than 8 characters",
+    "request": {
+      "email": "eve.holt@reqres.in",
+      "password": "Pass12$"
+    },
+    "Expected": {
+      "StatusCode": 400,
+      "Response": {
+        "id": "not_exist",
+        "token": "not_exist",
+        "error": "Password should have at least 8 characters.",
+        "message": "not_exist"
+      }
+    }
+  },
+  "Register_Invalid_Password_Not_Alphanumeric": {
+    "description": "Registration fails when password is not alphanumeric",
+    "request": {
+      "email": "eve.holt@reqres.in",
+      "password": "Pass"
+    },
+    "Expected": {
+      "StatusCode": 400,
+      "Response": {
+        "id": "not_exist",
+        "token": "not_exist",
+        "error": "Password should have at least 1 number.",
+        "message": "not_exist"
+      }
+    }
+  },
+  "Register_Invalid_Email_Already_Register": {
+    "Description": "Registration failes when email already registered.",
+    "Request": {
+      "email": "eve.holt@reqres.in",
+      "password": "Password123456$"
+    },
+    "Expected": {
+      "StatusCode": 409,
+      "Response": {
+        "id": "not_null",
+        "token": "not_null",
+        "error": "Email already registered for user.",
+        "message": "not_exist"
+      }
+    }
+  },
+  "Register_Invalid_Api_Token": {
+    "description": "Registration fails when invalid or missing token authentication",
+    "request": {
+      "email": "eve.holt@reqres.in",
+      "password": "Password123456$"
+    },
+    "Expected": {
+      "StatusCode": 401,
+      "Response": {
+        "id": "not_exist",
+        "token": "not_exist",
+        "error": "missing_api_key",
+        "message": "The x-api-key header is required for this endpoint."
+      }
+    }
+  },
+  "Register_Invalid_Empty_Payload": {
+    "description": "Registration fails when empty payload.",
+    "request": {
+      "email": "",
+      "password": ""
+    },
+    "Expected": {
+      "StatusCode": 400,
+      "Response": {
+        "id": "not_exist",
+        "token": "not_exist",
+        "error": "Missing email or username",
+        "message": "not_exist"
+      }
+    }
+  },
+   "Register_Invalid_Json_Payload": {
+    "description": "Registration fails when invalid json format in the payload.",
+    "request": {
+      "email": "",
+      "password": ""
+    },
+    "Expected": {
+      "StatusCode": 400,
+      "Response": {
+        "id": "not_exist",
+        "token": "not_exist",
+        "error": "invalid_json",
+        "message": "The request body contains invalid JSON."
+      }
+    }
+  }
+}
