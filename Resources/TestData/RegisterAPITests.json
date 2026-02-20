@@ -8,11 +8,24 @@
     "Expected": {
       "StatusCode": 200,
       "Response": {
-        "id": "not_null",
-        "token": "not_null",
-        "error": "not_exist",
-        "message": "not_exist"
-      }
+        "Id": {
+            "RuleType": "NotNull",
+            "Value" : "",
+        },
+        "Token": {
+            "RuleType": "NotNull",
+            "Value" : "",
+        },
+        "Error": {
+            "RuleType": "Null",
+            "Value" : "",
+        },
+        "Message": {
+            "RuleType": "Null",
+            "Value" : "",
+        }
+      },
+      "Schema": "SuccessSchema"
     }
   },
   "Register_Missing_Email": {
@@ -24,11 +37,24 @@
     "Expected": {
       "StatusCode": 400,
       "Response": {
-        "id": "not_exist",
-        "token": "not_exist",
-        "error": "Missing email or username",
-        "message": "not_exist"
-      }
+        "Id": {
+            "RuleType": "Null",
+            "Value" : "",
+        },
+        "Token": {
+            "RuleType": "Null",
+            "Value" : "",
+        },
+        "Error": {
+            "RuleType": "Equals",
+            "Value" : "Missing email or username",
+        },
+        "Message": {
+            "RuleType": "Null",
+            "Value" : "",
+        }
+      },
+      "Schema": "ValidationError400"
     }
   },
   "Register_Missing_Password": {
@@ -39,12 +65,25 @@
     },
     "Expected": {
       "StatusCode": 400,
-      "Response": {
-        "id": "not_exist",
-        "token": "not_exist",
-        "error": "Missing password",
-        "message": "not_exist"
-      }
+      "Response":  {
+        "Id": {
+            "RuleType": "Null",
+            "Value" : "",
+        },
+        "Token": {
+            "RuleType": "Null",
+            "Value" : "",
+        },
+        "Error": {
+            "RuleType": "Equals",
+            "Value" : "Missing password",
+        },
+        "Message": {
+            "RuleType": "Null",
+            "Value" : "",
+        }
+      },
+      "Schema": "ValidationError400"
     }
   },
   "Register_Invalid_Email_Format": {
@@ -55,12 +94,25 @@
     },
     "Expected": {
       "StatusCode": 400,
-      "Response": {
-        "id": "not_exist",
-        "token": "not_exist",
-        "error": "Invalid email format",
-        "message": "not_exist"
-      }
+      "Response":  {
+        "Id": {
+            "RuleType": "Null",
+            "Value" : "",
+        },
+        "Token": {
+            "RuleType": "Null",
+            "Value" : "",
+        },
+        "Error": {
+            "RuleType": "Equals",
+            "Value" : "Missing email format",
+        },
+        "Message": {
+            "RuleType": "Null",
+            "Value" : "",
+        }
+      },
+      "Schema": "ValidationError400"
     }
   },
   "Register_Invalid_Password_Too_Short": {
@@ -71,12 +123,25 @@
     },
     "Expected": {
       "StatusCode": 400,
-      "Response": {
-        "id": "not_exist",
-        "token": "not_exist",
-        "error": "Password should have at least 8 characters.",
-        "message": "not_exist"
-      }
+      "Response":  {
+        "Id": {
+            "RuleType": "Null",
+            "Value" : "",
+        },
+        "Token": {
+            "RuleType": "Null",
+            "Value" : "",
+        },
+        "Error": {
+            "RuleType": "Equals",
+            "Value" : "Password should have at least 8 characters.",
+        },
+        "Message": {
+            "RuleType": "Null",
+            "Value" : "",
+        }
+      },
+      "Schema": "ValidationError400"
     }
   },
   "Register_Invalid_Password_Not_Alphanumeric": {
@@ -87,12 +152,25 @@
     },
     "Expected": {
       "StatusCode": 400,
-      "Response": {
-        "id": "not_exist",
-        "token": "not_exist",
-        "error": "Password should have at least 1 number.",
-        "message": "not_exist"
-      }
+      "Response":  {
+        "Id": {
+            "RuleType": "Null",
+            "Value" : "",
+        },
+        "Token": {
+            "RuleType": "Null",
+            "Value" : "",
+        },
+        "Error": {
+            "RuleType": "Equals",
+            "Value" : "Password should have at least 1 number.",
+        },
+        "Message": {
+            "RuleType": "Null",
+            "Value" : "",
+        }
+      },
+      "Schema": "ValidationError400"
     }
   },
   "Register_Invalid_Email_Already_Register": {
@@ -103,11 +181,23 @@
     },
     "Expected": {
       "StatusCode": 409,
-      "Response": {
-        "id": "not_null",
-        "token": "not_null",
-        "error": "Email already registered for user.",
-        "message": "not_exist"
+      "Response":{
+        "Id": {
+            "RuleType": "Null",
+            "Value" : "",
+        },
+        "Token": {
+            "RuleType": "Null",
+            "Value" : "",
+        },
+        "Error": {
+            "RuleType": "Equals",
+            "Value" : "Email already registered for user.",
+        },
+        "Message": {
+            "RuleType": "Null",
+            "Value" : "",
+        }
       }
     }
   },
@@ -120,11 +210,24 @@
     "Expected": {
       "StatusCode": 401,
       "Response": {
-        "id": "not_exist",
-        "token": "not_exist",
-        "error": "missing_api_key",
-        "message": "The x-api-key header is required for this endpoint."
-      }
+        "Id": {
+            "RuleType": "Null",
+            "Value" : "",
+        },
+        "Token": {
+            "RuleType": "Null",
+            "Value" : "",
+        },
+        "Error": {
+            "RuleType": "Equals",
+            "Value" : "missing_api_key",
+        },
+        "Message": {
+            "RuleType": "Equals",
+            "Value" : "The x-api-key header is required for this endpoint.",
+        }
+      },
+      "Schema": "Unauthorized401"
     }
   },
   "Register_Invalid_Empty_Payload": {
@@ -136,11 +239,24 @@
     "Expected": {
       "StatusCode": 400,
       "Response": {
-        "id": "not_exist",
-        "token": "not_exist",
-        "error": "Missing email or username",
-        "message": "not_exist"
-      }
+        "Id": {
+            "RuleType": "Null",
+            "Value" : "",
+        },
+        "Token": {
+            "RuleType": "Null",
+            "Value" : "",
+        },
+        "Error": {
+            "RuleType": "Equals",
+            "Value" : "Missing email or username",
+        },
+        "Message": {
+            "RuleType": "Null",
+            "Value" : "",
+        }
+      },
+      "Schema": "ValidationError400"
     }
   },
    "Register_Invalid_Json_Payload": {
@@ -152,11 +268,24 @@
     "Expected": {
       "StatusCode": 400,
       "Response": {
-        "id": "not_exist",
-        "token": "not_exist",
-        "error": "invalid_json",
-        "message": "The request body contains invalid JSON."
-      }
+        "Id": {
+            "RuleType": "Null",
+            "Value" : "",
+        },
+        "Token": {
+            "RuleType": "Null",
+            "Value" : "",
+        },
+        "Error": {
+            "RuleType": "Equals",
+            "Value" : "invalid_json",
+        },
+        "Message": {
+            "RuleType": "Equals",
+            "Value" : "The request body contains invalid JSON.",
+        }
+      },
+      "Schema": "ValidationError400"
     }
   }
 }

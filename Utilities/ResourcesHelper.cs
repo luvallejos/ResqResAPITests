@@ -6,19 +6,19 @@ namespace ResqResAPITests.Utilities
     public static class ResourcesHelper
     {
         #region Methods
-        public static string GetEmbeddedResourceFromCommon(string namespacePath, string resourceName)
+        public static T GetEmbeddedResourceFromCommon<T>(string namespacePath, string resourceName)
         {
-            string testData;
             string path = namespacePath == "Resources" ? namespacePath : $"Resources.{namespacePath}";
 
-            testData = GetEmbeddedResource($"{path}.{resourceName}", Assembly.GetExecutingAssembly());
+            string? testData = GetEmbeddedResource($"{path}.{resourceName}", Assembly.GetExecutingAssembly());
 
             if (testData == null)
                 throw new FileNotFoundException($"The embedded resource <{resourceName}> with namespacePath <{path}>, does not exist in the assembly.");
-            return testData;
+
+            return JsonConvert.DeserializeObject<T>(testData)!;
         }
 
-        public static string GetEmbeddedResource(string resourceName, Assembly assembly)
+        private static string? GetEmbeddedResource(string resourceName, Assembly assembly)
         {
             resourceName = FormatResourceName(assembly, resourceName);
 
@@ -39,10 +39,6 @@ namespace ResqResAPITests.Utilities
             return assembly.GetName().Name + "." + resourceName.Replace(" ", "_").Replace("\\", ".").Replace("/", ".");
         }
 
-        public static T DeserializeObject<T>(string inputJsonData)
-        {
-            return JsonConvert.DeserializeObject<T>(inputJsonData);
-        }
         #endregion
     }
 }

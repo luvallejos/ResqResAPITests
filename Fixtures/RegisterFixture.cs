@@ -3,16 +3,26 @@ using ResqResAPITests.Utilities;
 
 namespace ResqResAPITests.Fixtures
 {
-    public static class RegisterFixture
+    public class RegisterFixture
     {
-        public static RegisterRequest CreateRegisterPayload(string testCase) 
+        #region Variables
+        private readonly IExpectedDataProvider<RegisterTestData> _dataProvider;
+        #endregion
+
+        #region Constructor
+        public RegisterFixture(IExpectedDataProvider<RegisterTestData> dataProvider)
+        {
+            _dataProvider = dataProvider;
+        }
+        #endregion
+
+        public RegisterRequest CreateRegisterPayload(string testCase) 
         {
             //loading test data
-            var registerTestDataFile = ResourcesHelper.GetEmbeddedResourceFromCommon("TestData", $"RegisterAPITests.json");
-            var registerTestData = ResourcesHelper.DeserializeObject<Dictionary<string, RegisterTestData>>(registerTestDataFile);
+            var registerExpectedData = _dataProvider.Get(testCase);
 
             //create and return request
-            return new RegisterRequest(registerTestData[testCase].Request.email, registerTestData[testCase].Request.password);
+            return new RegisterRequest(registerExpectedData.Request.email, registerExpectedData.Request.password);
         } 
     }
 }

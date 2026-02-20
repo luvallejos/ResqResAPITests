@@ -4,7 +4,14 @@ namespace ResqResAPITests.Utilities
 {
     public static class TestLoggerHelper
     {
-        public static void SaveLogsOnFailure() 
+        private static readonly string _rootFolder = Path.Combine(TestContext.CurrentContext.WorkDirectory, "artifacts");
+
+        static TestLoggerHelper()
+        {
+            Directory.CreateDirectory(_rootFolder);
+        }
+
+        public static void SaveLogsOnFailure()
         {
             var outcome = TestContext.CurrentContext.Result.Outcome.Status;
             if (outcome == NUnit.Framework.Interfaces.TestStatus.Passed)
@@ -13,10 +20,7 @@ namespace ResqResAPITests.Utilities
             var testName = TestContext.CurrentContext.Test.Name;
             var safeName = string.Join("_", testName.Split(Path.GetInvalidFileNameChars()));
 
-            var rootFolder = Path.Combine(TestContext.CurrentContext.WorkDirectory, "artifacts");
-            Directory.CreateDirectory(rootFolder);
-
-            var path = Path.Combine(rootFolder, $"{safeName}_{DateTime.UtcNow.ToString("yyyyMMdd_HHmmssfff")}.txt");
+            var path = Path.Combine(_rootFolder, $"{safeName}_{DateTime.UtcNow.ToString("yyyyMMdd_HHmmssfff")}.txt");
 
             var data = new
             {

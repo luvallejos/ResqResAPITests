@@ -26,8 +26,7 @@ namespace ResqResAPITests.Tests
             var targetEnv = Environment.GetEnvironmentVariable("TARGET_ENV") ?? "local";
             TestContext.Progress.WriteLine($"[RUNNING TEST]: {TestContext.CurrentContext.Test.Name}");
 
-            var envDataFile = ResourcesHelper.GetEmbeddedResourceFromCommon("Config", $"{targetEnv}.json");
-            var envData = ResourcesHelper.DeserializeObject<EnvironmentData>(envDataFile);
+            var envData = ResourcesHelper.GetEmbeddedResourceFromCommon<EnvironmentData>("Config", $"{targetEnv}.json");
 
             TestEnvironment = new TestEnvironment(envData.BaseUrl, envData.ApiKey);
         }

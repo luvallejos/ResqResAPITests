@@ -1,4 +1,6 @@
 ﻿using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+using Newtonsoft.Json.Schema;
 using ResqResAPITests.Dto.RegisterAPI;
 using System.Text;
 
@@ -18,7 +20,7 @@ namespace ResqResAPITests.Clients
         #endregion
 
         #region Methods
-        public async Task<RegisterResponse> RegisterAsync(RegisterRequest request) 
+        public async Task<ApiResponse<RegisterAPIResponse>> RegisterAsync(RegisterRequest request) 
         {
             //building the request
             var body = System.Text.Json.JsonSerializer.Serialize(request);
@@ -30,7 +32,7 @@ namespace ResqResAPITests.Clients
             return await ExecutePostAsync(payload);
         }
 
-        public async Task<RegisterResponse> RegisterAsync(string rawJson)
+        public async Task<ApiResponse<RegisterAPIResponse>> RegisterAsync(string rawJson)
         {
             TestContext.Progress.WriteLine($"[PAYLOAD]: {rawJson}");
             var payload = new StringContent(rawJson, Encoding.UTF8, "application/json");
@@ -39,21 +41,25 @@ namespace ResqResAPITests.Clients
             return await ExecutePostAsync(payload);
         }
 
-        private async Task<RegisterResponse> ExecutePostAsync(StringContent payload) 
+        private async Task<ApiResponse<RegisterAPIResponse>> ExecutePostAsync(StringContent payload) 
         {
             //sending the request
             TestContext.Progress.WriteLine($"[REQUEST]: POST /api/register");
             var response = await _httpClient.PostAsync($"/api/register", payload);
 
             //getting and parsing response
-            var json = await response.Content.ReadAsStringAsync();
-            TestContext.Progress.WriteLine($"[JSON RESPONSE]: {json}");
+            var rawJson = await response.Content.ReadAsStringAsync();
+            TestContext.Progress.WriteLine($"[JSON RESPONSE]: {rawJson}");
 
-            var responseObject = JsonConvert.DeserializeObject<RegisterResponse>(json);
-            responseObject.statusCode = response.StatusCode;
+            var registerResponse = JsonConvert.DeserializeObject<RegisterAPIResponse>(rawJson)
+                ?? throw new JsonException("Error deserializing RegisterApiResponse");
 
-
-            return responseObject;
+            return new ApiResponse<RegisterAPIResponse>
+            {
+                StatusCode = response.StatusCode,
+                RawJson = rawJson,
+                Data = registerResponse
+            };
         }
 
         public void CleanHttpClientConfig()

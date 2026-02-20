@@ -1,49 +1,63 @@
-﻿using ResqResAPITests.Dto.RegisterAPI;
+﻿using Newtonsoft.Json.Linq;
+using Newtonsoft.Json.Schema;
+using ResqResAPITests.Dto.RegisterAPI;
 using ResqResAPITests.Utilities;
+using ResqResAPITests.Validators.Common;
 
 namespace ResqResAPITests.Validators
 {
-    public static class RegisterValidator
+    public class RegisterValidator : IResponseValidator<ApiResponse<RegisterAPIResponse>>
     {
         #region Variables
+        private readonly IExpectedDataProvider<RegisterTestData> _dataProvider;
+
+        private static readonly Dictionary<string, JSchema> _registerSchemas = new()
+        {
+            ["SuccessSchema"] = RegisterSchemas.Success,
+            ["ValidationError400"] = RegisterSchemas.ValidationError400,
+            ["Unauthorized401"] = RegisterSchemas.Unauthorized401
+        };
+        #endregion
+
+        #region Constructor
+        public RegisterValidator(IExpectedDataProvider<RegisterTestData> dataProvider)
+        {
+            _dataProvider = dataProvider;
+        }
         #endregion
 
         #region Methods
-        public static void AssertResponse(RegisterResponse response, string testCase)
+        public void AssertUsingTestCase(ApiResponse<RegisterAPIResponse> actualResponse, string testCase) 
         {
-            //loading expected test data
-            var registerTestDataFile = ResourcesHelper.GetEmbeddedResourceFromCommon("TestData", $"RegisterAPITests.json");
-            var registerExpectedData = ResourcesHelper.DeserializeObject<Dictionary<string, RegisterTestData>>(registerTestDataFile);
+            var expectedData = _dataProvider.Get(testCase);
 
+            AssertActualResponseEqualsExpectedData(actualResponse, expectedData);
+            AssertResponseSchema(actualResponse, expectedData);
+        }
+
+        private void AssertActualResponseEqualsExpectedData(ApiResponse<RegisterAPIResponse> response, RegisterTestData registerExpectedData)
+        {
             Assert.Multiple(() =>
             {
-                //Validate Status Code
-                Assert.That(response.statusCode, Is.EqualTo(registerExpectedData[testCase].Expected.StatusCode));
+                Assert.That(response.StatusCode, Is.EqualTo(registerExpectedData.Expected.StatusCode));
 
-                //Validate Response content
-                ValidateResponseFields("id", response.id, registerExpectedData[testCase].Expected.Response.id);
-                ValidateResponseFields("token", response.token, registerExpectedData[testCase].Expected.Response.token);
-                ValidateResponseFields("error", response.error, registerExpectedData[testCase].Expected.Response.error);
-                ValidateResponseFields("message", response.message, registerExpectedData[testCase].Expected.Response.message);
+                FieldAsserts.Validate(nameof(response.Data.id), response.Data.id, registerExpectedData.Expected.Response.Id);
+                FieldAsserts.Validate(nameof(response.Data.token), response.Data.token, registerExpectedData.Expected.Response.Token);
+                FieldAsserts.Validate(nameof(response.Data.error), response.Data.error, registerExpectedData.Expected.Response.Error);
+                FieldAsserts.Validate(nameof(response.Data.message), response.Data.message, registerExpectedData.Expected.Response.Message);
             });
         }
 
-        private static void ValidateResponseFields(string fieldName, string responseValue, string expectedRuleOrValue)
+        private void AssertResponseSchema(ApiResponse<RegisterAPIResponse> response, RegisterTestData registerExpectedData) 
         {
-            switch (expectedRuleOrValue.ToLowerInvariant())
-            {
-                case "not_null":
-                    Assert.False(string.IsNullOrWhiteSpace(responseValue), $"Field '{fieldName}' should not be null and found {responseValue}");
-                    break;
-                case "not_exist":
-                    Assert.True(string.IsNullOrWhiteSpace(responseValue), $"Field '{fieldName}' should be null and found {responseValue}");
-                    break;
-                default:
-                    Assert.That(responseValue, Is.EqualTo(expectedRuleOrValue), $"Field '{fieldName}' expected to be {expectedRuleOrValue} and found {expectedRuleOrValue}");
-                    break;
-            }
-        }
 
+           if (!_registerSchemas.TryGetValue(registerExpectedData.Expected.Schema, out var schema))
+               throw new KeyNotFoundException($"Schema '{registerExpectedData.Expected.Schema}' no está registrado");
+
+            var json = JObject.Parse(response.RawJson);
+            bool isValid = json.IsValid(schema, out System.Collections.Generic.IList<string> errors);
+            Assert.That(isValid, Is.True, "Schema does not match. Following errors found:\n- " + string.Join("\n- ", errors));
+        }
         #endregion
     }
 }

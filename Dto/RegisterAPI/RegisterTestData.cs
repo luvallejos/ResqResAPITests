@@ -12,7 +12,7 @@ namespace ResqResAPITests.Dto.RegisterAPI
     public class ExpectedResult
     {
         public HttpStatusCode StatusCode { get; set; }
-        public RegisterResponse Response { get; set; }
-
+        public RegisterExpectedResponse Response { get; set; }
+        public string Schema { get; set; }
     }
 }
